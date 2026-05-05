@@ -5,6 +5,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows;
+using System.Windows.Data;
 using System.Windows.Input;
 
 namespace appWPF.ViewModels;
@@ -20,12 +21,14 @@ public class AdminViewModel : INotifyPropertyChanged
     private readonly Action _afterDataChanged;
     private string _adminPassword = string.Empty;
     private string _statusMessage = "Administration verrouillee.";
+    private string _salarieSearchText = string.Empty;
     private bool _isAdminAuthenticated;
     private Salarie? _selectedSalarie;
     private Service? _selectedService;
     private Site? _selectedSite;
 
     public ObservableCollection<Salarie> Salaries { get; }
+    public ICollectionView SalariesView { get; }
     public ObservableCollection<Service> Services { get; }
     public ObservableCollection<Site> Sites { get; }
     public ICommand LoginCommand { get; }
@@ -49,6 +52,18 @@ public class AdminViewModel : INotifyPropertyChanged
     {
         get => _statusMessage;
         set => SetProperty(ref _statusMessage, value);
+    }
+
+    public string SalarieSearchText
+    {
+        get => _salarieSearchText;
+        set
+        {
+            if (SetProperty(ref _salarieSearchText, value))
+            {
+                SalariesView.Refresh();
+            }
+        }
     }
 
     public bool IsAdminAuthenticated
@@ -124,6 +139,8 @@ public class AdminViewModel : INotifyPropertyChanged
         _afterDataChanged = afterDataChanged;
 
         Salaries = salarieRepository.GetAll();
+        SalariesView = CollectionViewSource.GetDefaultView(Salaries);
+        SalariesView.Filter = MatchesSalarieSearch;
         Services = serviceRepository.GetAll();
         Sites = siteRepository.GetAll();
 
@@ -211,6 +228,23 @@ public class AdminViewModel : INotifyPropertyChanged
         }
 
         DataChanged(salariesToDelete.Count == 1 ? "Suppression salarie" : $"Suppression salaries ({salariesToDelete.Count})");
+    }
+
+    private bool MatchesSalarieSearch(object item)
+    {
+        if (item is not Salarie salarie || string.IsNullOrWhiteSpace(SalarieSearchText))
+        {
+            return true;
+        }
+
+        return salarie.Nom.Contains(SalarieSearchText, StringComparison.OrdinalIgnoreCase) ||
+            salarie.Prenom.Contains(SalarieSearchText, StringComparison.OrdinalIgnoreCase) ||
+            salarie.Email.Contains(SalarieSearchText, StringComparison.OrdinalIgnoreCase) ||
+            salarie.Telephone.Contains(SalarieSearchText, StringComparison.OrdinalIgnoreCase) ||
+            salarie.Fonction.Contains(SalarieSearchText, StringComparison.OrdinalIgnoreCase) ||
+            (salarie.Service?.Nom.Contains(SalarieSearchText, StringComparison.OrdinalIgnoreCase) ?? false) ||
+            (salarie.Site?.Nom.Contains(SalarieSearchText, StringComparison.OrdinalIgnoreCase) ?? false) ||
+            (salarie.Site?.Ville.Contains(SalarieSearchText, StringComparison.OrdinalIgnoreCase) ?? false);
     }
 
     private void AddService()

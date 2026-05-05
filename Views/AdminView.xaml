@@ -59,13 +59,45 @@
 
             <GroupBox Grid.Row="1" Header="Salaries">
                 <DockPanel Margin="8">
-                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
-                        <Button Content="Ajouter" Width="90" Click="AddSalarieButton_OnClick" />
-                        <Button Content="Supprimer" Width="90" Margin="8,0,0,0" Command="{Binding DeleteSalarieCommand}" />
-                        <Button Content="Importer API" Width="110" Margin="8,0,0,0" Command="{Binding ImportRandomUserCommand}" />
-                    </StackPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <Grid DockPanel.Dock="Right" Width="240">
+                            <TextBox MinHeight="30"
+                                     Padding="28,0,8,0"
+                                     VerticalContentAlignment="Center"
+                                     ToolTip="Rechercher un salarie"
+                                     Text="{Binding SalarieSearchText, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Text="Rechercher"
+                                       Margin="28,0,8,0"
+                                       VerticalAlignment="Center"
+                                       Foreground="#6E7781"
+                                       IsHitTestVisible="False">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SalarieSearchText}" Value="">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock Text="&#xE721;"
+                                       FontFamily="Segoe MDL2 Assets"
+                                       Foreground="#57606A"
+                                       Margin="9,0,0,0"
+                                       VerticalAlignment="Center"
+                                       IsHitTestVisible="False" />
+                        </Grid>
 
-                    <DataGrid ItemsSource="{Binding Salaries}"
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Ajouter" Width="90" Click="AddSalarieButton_OnClick" />
+                            <Button Content="Supprimer" Width="90" Margin="8,0,0,0" Command="{Binding DeleteSalarieCommand}" />
+                            <Button Content="Importer API" Width="110" Margin="8,0,0,0" Command="{Binding ImportRandomUserCommand}" />
+                        </StackPanel>
+                    </DockPanel>
+
+                    <DataGrid ItemsSource="{Binding SalariesView}"
                               SelectedItem="{Binding SelectedSalarie}"
                               AutoGenerateColumns="False"
                               CanUserAddRows="False">

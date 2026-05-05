@@ -517,3 +517,17 @@
 2026-05-05 13:08:43 - Recherche salaries : texte='', site='', service='', resultats=14
 2026-05-05 13:08:44 - Recherche salaries : texte='', site='', service='', resultats=14
 2026-05-05 13:08:47 - Recherche salaries : texte='', site='', service='hello', resultats=0
+2026-05-05 13:16:47 - Recherche salaries : texte='', site='', service='', resultats=14
+2026-05-05 13:16:55 - Connexion administrateur reussie
+2026-05-05 13:17:04 - Suppression salarie
+2026-05-05 13:17:04 - Recherche salaries : texte='', site='', service='', resultats=13
+2026-05-05 13:17:07 - Deconnexion administrateur
+2026-05-05 13:17:09 - Recherche salaries : texte='n', site='', service='', resultats=13
+2026-05-05 13:17:09 - Recherche salaries : texte='ni', site='', service='', resultats=2
+2026-05-05 13:17:09 - Recherche salaries : texte='nin', site='', service='', resultats=0
+2026-05-05 13:17:09 - Recherche salaries : texte='nina', site='', service='', resultats=0
+2026-05-05 13:17:10 - Recherche salaries : texte='nin', site='', service='', resultats=0
+2026-05-05 13:17:10 - Recherche salaries : texte='ni', site='', service='', resultats=2
+2026-05-05 13:17:11 - Recherche salaries : texte='n', site='', service='', resultats=13
+2026-05-05 13:17:11 - Recherche salaries : texte='', site='', service='', resultats=13
+2026-05-05 13:17:16 - Export PDF salarie : Isaac Leclerc
