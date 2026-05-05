@@ -1,6 +1,7 @@
 using appWPF.Models;
-using System.IO;
-using System.Text;
+using QuestPDF.Fluent;
+using QuestPDF.Helpers;
+using QuestPDF.Infrastructure;
 
 namespace appWPF.Services;
 
@@ -8,83 +9,34 @@ public class PdfService
 {
     public void ExportSalarie(Salarie salarie, string filePath)
     {
-        var text = new StringBuilder()
-            .AppendLine("Fiche salarie")
-            .AppendLine($"Nom : {salarie.NomComplet}")
-            .AppendLine($"Email : {salarie.Email}")
-            .AppendLine($"Telephone : {salarie.Telephone}")
-            .AppendLine($"Fonction : {salarie.Fonction}")
-            .AppendLine($"Service : {salarie.Service?.Nom}")
-            .AppendLine($"Site : {salarie.Site?.Nom} - {salarie.Site?.Ville}")
-            .ToString();
+        QuestPDF.Settings.License = LicenseType.Community;
 
-        File.WriteAllBytes(filePath, CreateSimplePdf(text));
-    }
-
-    private static byte[] CreateSimplePdf(string text)
-    {
-        var escapedLines = text
-            .Replace("\\", "\\\\")
-            .Replace("(", "\\(")
-            .Replace(")", "\\)")
-            .Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
-
-        var content = new StringBuilder()
-            .AppendLine("BT")
-            .AppendLine("/F1 12 Tf")
-            .AppendLine("50 780 Td");
-
-        foreach (var line in escapedLines)
+        Document.Create(container =>
         {
-            content.AppendLine($"({line}) Tj");
-            content.AppendLine("0 -18 Td");
-        }
+            container.Page(page =>
+            {
+                page.Size(PageSizes.A4);
+                page.Margin(40);
+                page.DefaultTextStyle(text => text.FontSize(12));
 
-        content.AppendLine("ET");
+                page.Header()
+                    .Text("Fiche salarie")
+                    .FontSize(20)
+                    .Bold();
 
-        var stream = content.ToString();
-        var objects = new[]
-        {
-            "<< /Type /Catalog /Pages 2 0 R >>",
-            "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-            "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
-            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-            $"<< /Length {Encoding.ASCII.GetByteCount(stream)} >>\nstream\n{stream}endstream"
-        };
-
-        using var memory = new MemoryStream();
-        using var writer = new StreamWriter(memory, Encoding.ASCII, leaveOpen: true);
-        var offsets = new List<long> { 0 };
-
-        writer.WriteLine("%PDF-1.4");
-        writer.Flush();
-
-        for (var i = 0; i < objects.Length; i++)
-        {
-            offsets.Add(memory.Position);
-            writer.WriteLine($"{i + 1} 0 obj");
-            writer.WriteLine(objects[i]);
-            writer.WriteLine("endobj");
-            writer.Flush();
-        }
-
-        var xrefPosition = memory.Position;
-        writer.WriteLine("xref");
-        writer.WriteLine($"0 {objects.Length + 1}");
-        writer.WriteLine("0000000000 65535 f ");
-
-        foreach (var offset in offsets.Skip(1))
-        {
-            writer.WriteLine($"{offset:0000000000} 00000 n ");
-        }
-
-        writer.WriteLine("trailer");
-        writer.WriteLine($"<< /Size {objects.Length + 1} /Root 1 0 R >>");
-        writer.WriteLine("startxref");
-        writer.WriteLine(xrefPosition);
-        writer.WriteLine("%%EOF");
-        writer.Flush();
-
-        return memory.ToArray();
+                page.Content()
+                    .PaddingTop(24)
+                    .Column(column =>
+                    {
+                        column.Spacing(8);
+                        column.Item().Text($"Nom : {salarie.NomComplet}");
+                        column.Item().Text($"Email : {salarie.Email}");
+                        column.Item().Text($"Telephone : {salarie.Telephone}");
+                        column.Item().Text($"Fonction : {salarie.Fonction}");
+                        column.Item().Text($"Service : {salarie.Service?.Nom}");
+                        column.Item().Text($"Site : {salarie.Site?.Nom} - {salarie.Site?.Ville}");
+                    });
+            });
+        }).GeneratePdf(filePath);
     }
 }
