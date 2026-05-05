@@ -1,5 +1,5 @@
 ﻿appWPF
-1.0.0.0
+
 
 winexe
 C#
@@ -12,7 +12,7 @@ TRACE;DEBUG;NET;NET10_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_O
 C:\Users\User\Projects\app WPF\appWPF\App.xaml
 51556514512
 
-26-713506529
+24422988797
 224-1803466713
 MainWindow.xaml;Views\AdminView.xaml;Views\EmployeeDetailView.xaml;Views\MainWindow.xaml;Views\SearchView.xaml;
 

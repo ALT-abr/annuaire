@@ -130,7 +130,7 @@ public class AdminViewModel : INotifyPropertyChanged
         LoginCommand = new RelayCommand(Login);
         LogoutCommand = new RelayCommand(Logout, () => IsAdminAuthenticated);
         AddSalarieCommand = new RelayCommand(AddSalarie, () => IsAdminAuthenticated);
-        DeleteSalarieCommand = new RelayCommand(DeleteSalarie, () => IsAdminAuthenticated && SelectedSalarie is not null);
+        DeleteSalarieCommand = new RelayCommand(DeleteSalarie, () => IsAdminAuthenticated);
         AddServiceCommand = new RelayCommand(AddService, () => IsAdminAuthenticated);
         DeleteServiceCommand = new RelayCommand(DeleteService, () => IsAdminAuthenticated && SelectedService is not null);
         AddSiteCommand = new RelayCommand(AddSite, () => IsAdminAuthenticated);
@@ -188,14 +188,29 @@ public class AdminViewModel : INotifyPropertyChanged
 
     private void DeleteSalarie()
     {
-        if (SelectedSalarie is null)
+        var salariesToDelete = Salaries.Where(salarie => salarie.IsSelectedForDeletion).ToList();
+        if (salariesToDelete.Count == 0 && SelectedSalarie is not null)
         {
+            salariesToDelete.Add(SelectedSalarie);
+        }
+
+        if (salariesToDelete.Count == 0)
+        {
+            StatusMessage = "Selectionnez au moins un salarie a supprimer.";
             return;
         }
 
-        _salarieRepository.Delete(SelectedSalarie);
-        SelectedSalarie = null;
-        DataChanged("Suppression salarie");
+        foreach (var salarie in salariesToDelete)
+        {
+            _salarieRepository.Delete(salarie);
+        }
+
+        if (SelectedSalarie is not null && salariesToDelete.Contains(SelectedSalarie))
+        {
+            SelectedSalarie = null;
+        }
+
+        DataChanged(salariesToDelete.Count == 1 ? "Suppression salarie" : $"Suppression salaries ({salariesToDelete.Count})");
     }
 
     private void AddService()

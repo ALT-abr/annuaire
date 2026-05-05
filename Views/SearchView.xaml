@@ -19,6 +19,7 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
             <Grid Margin="0,0,8,0">
@@ -102,6 +103,11 @@
                     Content="Vider"
                     Command="{Binding ClearFiltersCommand}" />
             <Button Grid.Column="4"
+                    Width="90"
+                    Margin="8,0,0,0"
+                    Content="Initialiser"
+                    Command="{Binding InitializeCommand}" />
+            <Button Grid.Column="5"
                     Width="100"
                     Margin="8,0,0,0"
                     Content="PDF"
@@ -119,7 +125,7 @@
                 <DataGridTextColumn Header="Prenom" Binding="{Binding Prenom}" Width="*" />
                 <DataGridTextColumn Header="Fonction" Binding="{Binding Fonction}" Width="1.4*" />
                 <DataGridTextColumn Header="Service" Binding="{Binding Service.Nom}" Width="1.4*" />
-                <DataGridTextColumn Header="Site" Binding="{Binding Site.Ville}" Width="*" />
+                <DataGridTextColumn Header="Site" Binding="{Binding Site.Nom}" Width="*" />
                 <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="1.8*" />
                 <DataGridTextColumn Header="Telephone" Binding="{Binding Telephone}" Width="*" />
             </DataGrid.Columns>

@@ -9,7 +9,7 @@
         <TextBlock Text="{Binding NomComplet}" FontSize="18" FontWeight="SemiBold" />
         <TextBlock Text="{Binding Fonction}" Margin="0,8,0,0" />
         <TextBlock Text="{Binding Service.Nom}" Margin="0,4,0,0" />
-        <TextBlock Text="{Binding Site.Ville}" Margin="0,4,0,0" />
+        <TextBlock Text="{Binding Site.Nom}" Margin="0,4,0,0" />
         <TextBlock Text="{Binding Email}" Margin="0,4,0,0" />
         <TextBlock Text="{Binding Telephone}" Margin="0,4,0,0" />
     </StackPanel>

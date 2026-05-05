@@ -26,6 +26,7 @@ public class SearchViewModel : INotifyPropertyChanged
     public ObservableCollection<string> SiteFilterOptions { get; } = [];
     public ICommand SearchCommand { get; }
     public ICommand ClearFiltersCommand { get; }
+    public ICommand InitializeCommand { get; }
     public ICommand ExportPdfCommand { get; }
 
     public string SearchText
@@ -86,6 +87,7 @@ public class SearchViewModel : INotifyPropertyChanged
         _logService = logService;
         SearchCommand = new RelayCommand(RefreshResults);
         ClearFiltersCommand = new RelayCommand(ClearFilters);
+        InitializeCommand = new RelayCommand(Initialize);
         ExportPdfCommand = new RelayCommand(ExportSelectedToPdf, () => SelectedSalarie is not null);
         RefreshResults();
     }
@@ -107,6 +109,12 @@ public class SearchViewModel : INotifyPropertyChanged
         SearchText = string.Empty;
         ServiceFilter = string.Empty;
         SiteFilter = string.Empty;
+    }
+
+    private void Initialize()
+    {
+        _repository.ReloadAll();
+        RefreshResults();
     }
 
     private void RefreshFilterOptions()

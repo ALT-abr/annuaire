@@ -26,6 +26,17 @@ public class SalarieRepository(AppDbContext context)
         context.SaveChanges();
     }
 
+    public void ReloadAll()
+    {
+        context.ChangeTracker.Clear();
+        context.Services.Load();
+        context.Sites.Load();
+        context.Salaries
+            .Include(s => s.Service)
+            .Include(s => s.Site)
+            .Load();
+    }
+
     public IEnumerable<Salarie> Search(string searchText)
     {
         var salaries = context.Salaries.Local;

@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations.Schema;
+
 namespace appWPF.Models;
 
 public class Salarie
@@ -10,6 +12,9 @@ public class Salarie
     public string Fonction { get; set; } = string.Empty;
     public Service? Service { get; set; }
     public Site? Site { get; set; }
+
+    [NotMapped]
+    public bool IsSelectedForDeletion { get; set; }
 
     public string NomComplet => $"{Prenom} {Nom}".Trim();
 }
