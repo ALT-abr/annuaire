@@ -16,7 +16,7 @@ public class AppDbContext : DbContext
         Directory.CreateDirectory(databaseDirectory);
         var databasePath = Path.Combine(databaseDirectory, "annuaire.db");
 
-        optionsBuilder.UseSqlite($"Data Source={databasePath}");
+        optionsBuilder.UseSqlite($"Data Source={databasePath}"); //pour utilise SQLite avec le .db comme base de données
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

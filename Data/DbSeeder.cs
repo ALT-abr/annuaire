@@ -8,7 +8,7 @@ public static class DbSeeder
     public static AppDbContext CreateSeededContext()
     {
         var context = new AppDbContext();
-        context.Database.EnsureCreated();
+        context.Database.EnsureCreated(); //pour creer la base si elle n’existe pas
 
         if (!context.Services.Any())
         {
