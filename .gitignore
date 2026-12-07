@@ -1,0 +1,17 @@
+# Fichiers générés par .NET et Visual Studio
+**/bin/
+**/obj/
+.dotnet/
+.nuget/
+.vs/
+
+# Journaux et fichiers temporaires
+*.log
+*.tmp
+*.user
+*.suo
+
+# Fichiers de base de données locaux
+*.db
+*.db-shm
+*.db-wal
