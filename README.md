@@ -25,11 +25,8 @@ Application desktop Windows développée en **C# / .NET 10** avec **WPF**, conç
 
 ## 🖼️ Aperçu
 
-> *Ajoutez ici une ou deux captures d'écran de l'interface principale (liste, recherche, fiche de détail ou formulaire d'édition).*
-
-```markdown
 ![Interface principale](./docs/screenshots/main-view.png)
-```
+
 
 ---
 
@@ -123,6 +120,7 @@ annuaire/
 
 **ALT-abr**
 - GitHub : [@ALT-abr](https://github.com/ALT-abr)
+- [Portfolio](https://alt-abr.github.io/portfolio/)
 
 ---
 
